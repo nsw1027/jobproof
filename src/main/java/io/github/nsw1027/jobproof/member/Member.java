@@ -8,9 +8,9 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 @Entity                                                 // 이 클래스가 DB 테이블과 연결된다는 표시
-@Getter                                          // 모든 필드의 getter 자동 생성(setter 밖에서 new Member()로 회원을 못만듬
+@Getter                                          //"Getter만 생성 (Setter는 일부러 안 만듦)"
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-//JPA가 쓰는 빈 생성자. protected라서 밖에서 new Member()로 빈 회원을 못만듬
+//JPA용 기본 생성자, 외부에서 함부로 객체를 만드는 것 방지
 
 public class Member {
     @Id                                         //기본키(PK)
@@ -20,13 +20,13 @@ public class Member {
     @Column(nullable = false, unique = true, length = 100)  //비워 둘 수 없고, 중복 가입 불가 및 최대 100자
     private String email;                       // 로그인 할 때 쓰는 이메일
 
-    @Column(nullable = false, length = 100)     //나중에 암호화 하면 60자 정도이기 때문에 넉넉하게 100자로 함
+    @Column(nullable = false, length = 100)     //BCrypt로 해싱한 값을 저장할 예정 60자 정도이기 때문에 넉넉하게 100자로 함
     private  String password;                   // 비밀번호
 
     @Column(nullable = false, length = 50)      // 비워 둘 수 없고, 최대 50자
     private String name;                        // 회원 이름
 
-    @Column(nullable = false, updatable = false)            // 가입일은 한번 저장되면 바꿀 수 없게 함
+    @Column(nullable = false, updatable = false)       // JPA가 UPDATE할 때 이 컬럼은 제외
     private LocalDateTime createdAt;            // 가입일 (DB에는 created_at으로 만들어짐)
 
     //회원을 만들 때 쓰는 생성자이며 -> 이메일, 비밀번호, 이름만 받고 가입일은 자동
