@@ -7,6 +7,6 @@ import java.util.List;
 
 public interface ExperienceRepository extends JpaRepository<Experience, Long> {
 
-    //이 회원이 저장한 공고 전부 가져오기(내 경험 목록 화면)
+    // 회원이 등록한 경험 목록 조회
     List<Experience> findByMember(Member member);
 }
