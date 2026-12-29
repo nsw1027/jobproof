@@ -1,5 +1,6 @@
 package io.github.nsw1027.jobproof.skill;
 
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +15,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @DataJpaTest                                //JPA 테스트 모드(끝나면 자동 롤백)
 
 public class SkillAliasRepositoryTest {
+
+    @Autowired                                  // JPA가 관리하는 객체 상자(1차 캐시)를 직접 다루려고
+    EntityManager entityManager;
+
     @Autowired                              //별칭이 가리킬 기술을 먼저 저장하려고 씀
     SkillRepository skillRepository;
 
@@ -27,6 +32,9 @@ public class SkillAliasRepositoryTest {
         //given: 기술 "Java"를 저장하고, 그 기술을 가리키는 별칭 "자바" 저장
         Skill java = skillRepository.save(new Skill("Java"));   //저장한 기술을 받아 둠
         skillAliasRepository.save(new SkillAlias("자바", java));
+
+        entityManager.flush();   // 아직 DB에 안 보낸 INSERT를 지금 바로 보냄
+        entityManager.clear();   // 메모리에 들고 있던 객체를 비움 (DB 데이터는 그대로)
 
         //when: 별칭 "자바"로 찾기
         Optional<SkillAlias> result = skillAliasRepository.findByAlias("자바");
@@ -47,5 +55,20 @@ public class SkillAliasRepositoryTest {
         //when & then: 같은 별칭으로 또 저장하면 예외가 나야 함(alias의 UNIQUE 덕분)
         assertThatThrownBy(() -> skillAliasRepository.saveAndFlush(new SkillAlias("자바", java)))
                 .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    @DisplayName("서로 다른 기술에 같은 별칭을 등록하면 예외가 난다")
+    void duplicateAliasWithDifferentSkill() {
+
+        //given: 기술 2개 저장, "자바"는 Java에 먼저 연결
+        Skill java = skillRepository.save(new Skill("Java"));
+        Skill javaScript = skillRepository.save(new Skill("JavaScript"));
+        skillAliasRepository.saveAndFlush(new SkillAlias("자바", java));
+
+        //when & then: 같은 "자바"를 JavaScript에 연결하려고 하면 막혀야 함
+        assertThatThrownBy(() -> skillAliasRepository.saveAndFlush(new SkillAlias("자바", javaScript)))
+                .isInstanceOf(DataIntegrityViolationException.class);
+
     }
 }
