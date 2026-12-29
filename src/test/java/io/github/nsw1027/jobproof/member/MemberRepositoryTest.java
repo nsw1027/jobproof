@@ -44,16 +44,29 @@ public class MemberRepositoryTest {
     }
 
     @Test
-    @DisplayName("같은 이메일로 두 번 저장하면 에러가 난다")
+    @DisplayName("같은 이메일로 두 번 저장하면 예외가 난다")
     void duplicateEmail() {
 
         //given: 첫 번째 회원 저장
         memberRepository.saveAndFlush(new Member("test@test.com", "1234", "남상우"));
 
-        //when & then: 같은 이메일로 또 저장하면 에러가 나야 함(UNIQUE 덕분)
+        //when & then: 같은 이메일로 또 저장하면 예외가 나야 함(UNIQUE 덕분)
         assertThatThrownBy(() ->
                 memberRepository.saveAndFlush(new Member(
                         "test@test.com", "5678", "홍길동"))
         ).isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    @Test
+    @DisplayName("없는 이메일로 찾으면 빈 Optional을 반환한다")
+    void findByEmailNotFound() {
+
+        //given: 아무 회원도 저장하지 않음
+
+        //when: 없는 이메일로 찾기
+        Optional<Member> result = memberRepository.findByEmail("none@test.com");
+
+        //then: 상자가 비어 있어야 한다
+        assertThat(result).isEmpty();
     }
 }
