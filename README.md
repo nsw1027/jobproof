@@ -25,7 +25,7 @@
 - Spring Data JPA
 - MySQL
 - Gradle · IntelliJ IDEA
-- JUnit 5 · AssertJ (테스트)
+- JUnit 6 · AssertJ (테스트)
 
 ## 진행 상황
 
