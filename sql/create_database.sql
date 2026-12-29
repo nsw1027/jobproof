@@ -1,1 +1,5 @@
-CREATE DATABASE jobproof DEFAULT CHARACTER SET utf8mb4;
+-- 개발용 DB
+CREATE DATABASE IF NOT EXISTS jobproof DEFAULT CHARACTER SET utf8mb4;
+
+-- 테스트용 DB (테스트 돌릴 때 테이블을 만들었다가 지움)
+CREATE DATABASE IF NOT EXISTS jobproof_test DEFAULT CHARACTER SET utf8mb4;
