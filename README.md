@@ -25,8 +25,7 @@
 - Spring Data JPA
 - MySQL
 - Gradle · IntelliJ IDEA
-
-## 진행 상황
+- JUnit 5 · AssertJ (테스트)
 
 ## 진행 상황
 
@@ -38,4 +37,14 @@
 - [ ] 내 정보 CRUD
 - [ ] 채용공고 입력 · 기술 추출
 - [ ] 내 기술과 비교해 부족한 기술 표시
-- JUnit 5 · AssertJ (테스트)
+
+## 진행 상황
+
+- [x] 프로젝트 생성 · 기본 구조
+- [x] DB 설계 ([테이블 설계 문서](docs/table-design.md))
+- [x] 엔티티 7개 · Repository 작성
+- [x] 테스트 환경 분리 (테스트 전용 DB) · 회원 Repository 테스트
+- [ ] 회원가입 · 로그인
+- [ ] 내 정보 CRUD
+- [ ] 채용공고 입력 · 기술 추출
+- [ ] 내 기술과 비교해 부족한 기술 표시
