@@ -23,6 +23,7 @@
 
 - Java · Spring Boot
 - Spring Data JPA
+- Spring Security Crypto (BCrypt 비밀번호 해싱)
 - MySQL
 - Gradle · IntelliJ IDEA
 - JUnit 6 · AssertJ (테스트)
@@ -32,8 +33,9 @@
 - [x] 프로젝트 생성 · 기본 구조
 - [x] DB 설계 ([테이블 설계 문서](docs/table-design.md))
 - [x] 엔티티 7개 · Repository 작성
-- [x] 테스트 환경 분리 (테스트 전용 DB) · 회원 Repository 테스트
-- [ ] 회원가입 · 로그인
+- [x] 테스트 환경 분리 (테스트 전용 DB) · 회원 · 기술 · 별칭 Repository 테스트
+- [x] 회원가입 Service (BCrypt 비밀번호 해싱, 이메일 중복 검사) · 테스트
+- [ ] 회원가입 화면 · 로그인
 - [ ] 내 정보 CRUD
 - [ ] 채용공고 입력 · 기술 추출
 - [ ] 내 기술과 비교해 부족한 기술 표시
