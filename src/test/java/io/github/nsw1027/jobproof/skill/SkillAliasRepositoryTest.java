@@ -33,8 +33,9 @@ public class SkillAliasRepositoryTest {
         Skill java = skillRepository.save(new Skill("Java"));   //저장한 기술을 받아 둠
         skillAliasRepository.save(new SkillAlias("자바", java));
 
-        entityManager.flush();   // 아직 DB에 안 보낸 INSERT를 지금 바로 보냄
-        entityManager.clear();   // 메모리에 들고 있던 객체를 비움 (DB 데이터는 그대로)
+        // 저장한 객체를 재사용하지 않고 DB에서 다시 조회하기 위해 초기화
+        entityManager.flush();   //아직 DB에 안 보낸 변경이 있으면 먼저 반영
+        entityManager.clear();   //1차 캐시를 비움 → 아래 findByAlias가 DB에서 다시 읽음
 
         //when: 별칭 "자바"로 찾기
         Optional<SkillAlias> result = skillAliasRepository.findByAlias("자바");
